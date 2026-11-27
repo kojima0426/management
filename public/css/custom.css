@@ -1,0 +1,28 @@
+.app-header {
+    background-color: #124b68;
+}
+
+.page-title,
+.card-header{
+    color: #124b68;
+}
+
+.refresh-button{
+    color: #124b68;
+    border-style: solid;
+    border-color: #124b68;
+    border-radius: 5px;
+}
+
+.section-title th{
+    background-color: #e8f1f6;
+}
+
+.alert-badge{
+    color: #ff4d4f;
+    border: 1px solid #ff4d4f;
+    border-radius:10px ;
+    font-size: 11px;
+    padding:3px;
+    background-color:#fff1e6
+}

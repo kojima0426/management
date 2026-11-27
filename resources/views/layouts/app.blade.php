@@ -15,6 +15,7 @@
 
     <!-- Scripts -->
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+    <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
 </head>
 <body>
     <div id="app">
@@ -29,6 +30,7 @@
 
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <!-- Left Side Of Navbar -->
+                     @auth
                     <ul class="navbar-nav me-auto gap-3">
                         <li class="nav-item ">
                             <a class="nav-link" href="{{ route('dashboard') }}">ダッシュボード</a>
@@ -50,6 +52,7 @@
                             <a class="nav-link" href="{{ route('dashboard') }}">仕入先</a>
                         </li>
                     </ul>
+                    @endauth
 
                     <!-- Right Side Of Navbar -->
                     <ul class="navbar-nav ms-auto gap-3 align-items-center">
