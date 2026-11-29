@@ -23,6 +23,24 @@
     border: 1px solid #ff4d4f;
     border-radius:10px ;
     font-size: 11px;
-    padding:3px;
+    padding:0 3px;
     background-color:#fff1e6
+}
+
+.type-in{
+    color: #ff4d4f;
+    border: 1px solid #ff4d4f;
+    border-radius: 10px;
+    font-size: 11px;
+    padding:0 3px;
+    background-color: #fff1e6
+}
+
+.type-out{
+    color: #52c41a;
+    border: 1px solid #52c41a;
+    border-radius: 10px;
+    font-size: 11px;
+    padding:0 3px;
+    background-color: #f6ffed
 }

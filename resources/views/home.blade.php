@@ -77,25 +77,29 @@
                                     </tr>
                                 </thead>
 
-                                <tbody>
-                                    <tr>
-                                        <td>2026/10/31 10:15</td>
-                                        <td>出庫</td>
-                                        <td>ボールペン（黒）</td>
-                                        <td class="text-end">6</td>
-                                        <td>山田 太郎</td>
-                                    </tr>
-                                </tbody>
-
-                                <tbody>
-                                    <tr>
-                                        <td>2026/10/31 10:15</td>
-                                        <td>入庫</td>
-                                        <td>消しゴム</td>
-                                        <td class="text-end">4</td>
-                                        <td>山田 太郎</td>
-                                    </tr>
-                                </tbody>
+                                @forelse ($stockMovements as $stockMovement)
+                                    <tbody>
+                                        <tr>
+                                            <td>{{ $stockMovement->created_at->format('Y/m/d H:i') }}</td>
+                                            <td>
+                                                @if($stockMovement->type==='in')
+                                                <span class="type-in">入庫</span>
+                                                @else
+                                                <span class="type-out">出庫</span>
+                                                @endif
+                                            </td>
+                                            <td>{{$stockMovement->item->name}}</td>
+                                            <td class="text-end">{{$stockMovement->quantity}}</td>
+                                            <td>{{$stockMovement->user->name}}</td>
+                                        </tr>
+                                    </tbody>
+                                @empty
+                                    <tbody>
+                                        <tr>
+                                            <td colspan="5" class="text-center">入出庫履歴はありません。</td>
+                                        </tr>
+                                    </tbody>
+                                @endforelse
                             </table>
                         </div>
                     </div>
