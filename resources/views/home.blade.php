@@ -33,27 +33,10 @@
                                     </tr>
                                 </thead>
 
-                                <tbody>
-                                    <tr>
-                                        <td>ITM-0001</td>
-                                        <td>ボールペン（黒）</td>
-                                        <td>文房具</td>
-                                        <td class="text-end">4</td>
-                                        <td class="text-end">10</td>
-                                        <td><span class="alert-badge">要発注</span></td>
-                                    </tr>
+                                <tbody id="stock-alert-body">
+                               {{-- API 在庫アラート --}}
                                 </tbody>
 
-                                <tbody>
-                                    <tr>
-                                        <td>ITM-0002</td>
-                                        <td>消しゴム</td>
-                                        <td>文房具</td>
-                                        <td class="text-end">4</td>
-                                        <td class="text-end">10</td>
-                                        <td><span class="alert-badge">要発注</span></td>
-                                    </tr>
-                                </tbody>
                             </table>
                         </div>
                         </div>
@@ -109,4 +92,5 @@
 
     </div>
 </div>
+<script src="{{ asset('js/dashboard.js') }}"></script>
 @endsection
