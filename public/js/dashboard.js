@@ -1,13 +1,23 @@
 console.log('dashboard.jsを読み込みました');
-fetch('/api/items?low_stock=1')
-  .then(response => response.json())
-  .then(data=>console.log(data));
+
 
 const tbody = document.getElementById('stock-alert-body');
-fetch('/api/items?low_stock=1')
-    .then(response => response.json())
-    .then(data => {
+const button = document.getElementById('refresh-stock-alerts');
+button.addEventListener('click', loadStockAlerts);
+
+function loadStockAlerts() {
+    fetch('/api/items?low_stock=1')
+      .then(response => response.json())
+      .then(data => {
         tbody.replaceChildren();
+         if (data.data.length === 0) {
+          const row = document.createElement('tr');
+          const messageCell = document.createElement('td');
+          messageCell.colSpan = 6;
+          messageCell.textContent = '在庫アラートはありません';
+          row.append(messageCell);
+          tbody.append(row);
+        }
 
         data.data.forEach(item => {
           const row = document.createElement('tr');
@@ -46,3 +56,6 @@ fetch('/api/items?low_stock=1')
           tbody.append(row);
         });
     });
+}
+
+loadStockAlerts();

@@ -14,7 +14,7 @@
                         <div class="card-header ">
                             <div class="d-flex justify-content-between align-items-center">
                                 <h2 class="h6 mb-0">在庫アラート</h2>
-                                <button class="refresh-button">最新の情報に更新</button>
+                                <button class="refresh-button" id="refresh-stock-alerts">最新の情報に更新</button>
                             </div>
 
                         </div>
