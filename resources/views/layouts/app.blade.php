@@ -37,7 +37,7 @@
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ route('dashboard') }}">商品</a>
+                            <a class="nav-link" href="{{ route('items.index') }}">商品</a>
                         </li>
 
                         <li class="nav-item">

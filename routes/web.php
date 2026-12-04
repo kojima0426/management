@@ -14,3 +14,6 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 // ダッシュボードを表示
 Route::get('/dashboard', [App\Http\Controllers\HomeController::class, 'index'])
     ->name('dashboard');
+
+Route::get('/items', [App\Http\Controllers\ItemController::class, 'index'])
+    ->name('items.index');
