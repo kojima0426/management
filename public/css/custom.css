@@ -135,10 +135,82 @@
     outline-offset: 3px;
 }
 
+.items-pagination {
+    margin-top: 16px;
+}
+
+.items-pagination nav,
+.items-pagination nav > div {
+    justify-content: center !important;
+}
+
+/* Laravel標準の件数表示を隠し、ページリンクだけ表示する */
+.items-pagination p {
+    display: none;
+}
+
+.items-pagination .pagination {
+    margin-bottom: 0;
+    gap: 4px;
+}
+
 .items-pagination .page-link {
     border: 0;
     background-color: transparent;
     color: #124b68;
     font-size: 13px;
     padding: 4px 8px;
+}
+
+.items-pagination .page-item.active .page-link {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.items-pagination .page-item.disabled .page-link {
+    color: #6c757d;
+}
+
+.items-pagination a.page-link:hover {
+    background-color: #e8f1f6;
+}
+
+.items-row-actions {
+    white-space: nowrap;
+}
+
+.items-detail,
+.items-delete {
+    padding: 3px 10px;
+    border: 1px solid;
+    border-radius: 5px;
+    background-color: #fff;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.items-detail {
+    color: #124b68;
+    border-color: #124b68;
+}
+
+.items-detail:hover {
+    background-color: #e8f1f6;
+}
+
+.items-delete {
+    margin-left: 6px;
+    color: #c62828;
+    border-color: #c62828;
+}
+
+.items-delete:hover {
+    background-color: #fff1f0;
+}
+
+.items-detail:focus-visible,
+.items-delete:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
 }

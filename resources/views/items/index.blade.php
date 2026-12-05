@@ -71,41 +71,28 @@
                                   </thead>
 
                                   <tbody id="stock-items-body">
+                                    @foreach ($items as $item)
                                     <tr>
                                           <td>no image</td>
-                                          <td>ITM-0001</td>
-                                          <td>ボールペン</td>
-                                          <td>文房具</td>
-                                          <td>○○商事</td>
-                                          <td>100円</td>
-                                          <td>20</td>
-                                          <td>
-                                            <button>詳細</button>
-                                            <button>削除</button>
+                                          <td>{{$item->item_code}}</td>
+                                          <td>{{$item->name}}</td>
+                                          <td>{{$item->category->name}}</td>
+                                          <td>{{$item->supplier->name}}</td>
+                                          <td>{{$item->price}}</td>
+                                          <td>{{$item->stock}}</td>
+                                          <td class="items-row-actions">
+                                            <button type="button" class="items-detail">詳細</button>
+                                            <button type="button" class="items-delete">削除</button>
                                           </td>
                                       </tr>
+                                     @endforeach
                                   </tbody>
 
+
                               </table>
-                              <nav aria-label="商品一覧のページ切り替え">
-                                    <ul class="pagination justify-content-center items-pagination">
-                                        <li class="page-item">
-                                            <button type="button" class="page-link" aria-label="前のページ">&lt;</button>
-                                        </li>
-                                        <li class="page-item">
-                                            <button type="button" class="page-link">1</button>
-                                        </li>
-                                        <li class="page-item">
-                                            <button type="button" class="page-link">2</button>
-                                        </li>
-                                        <li class="page-item">
-                                            <button type="button" class="page-link">3</button>
-                                        </li>
-                                        <li class="page-item">
-                                            <button type="button" class="page-link" aria-label="次のページ">&gt;</button>
-                                        </li>
-                                    </ul>
-                              </nav>
+                              <div class="items-pagination">
+                                  {{ $items->links() }}
+                              </div>
                           </div>
                           </div>
 
