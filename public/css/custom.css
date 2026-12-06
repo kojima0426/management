@@ -215,3 +215,11 @@
     outline: 2px solid currentColor;
     outline-offset: 3px;
 }
+
+.low-stock-row td{
+    background-color: #ffe3e3;
+}
+
+.low-stock-row .stock-count {
+    color: #ff4d4f;
+}

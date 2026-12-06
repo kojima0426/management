@@ -81,14 +81,20 @@
 
                                   <tbody id="stock-items-body">
                                     @foreach ($items as $item)
-                                    <tr>
+                                        <tr @class(['low-stock-row' => $item->stock <= $item->reorder_point])>
                                           <td>no image</td>
                                           <td>{{$item->item_code}}</td>
                                           <td>{{$item->name}}</td>
                                           <td>{{$item->category->name}}</td>
                                           <td>{{$item->supplier->name}}</td>
                                           <td>{{$item->price}}</td>
-                                          <td>{{$item->stock}}</td>
+                                          <td class="stock-count">
+                                            @if($item->stock <= $item->reorder_point)
+                                            <span class="stock-warning">⚠</span>
+                                            @endif
+                                            {{$item->stock}}
+                                            </td>
+
                                           <td class="items-row-actions">
                                             <button type="button" class="items-detail">詳細</button>
                                             <button type="button" class="items-delete">削除</button>
