@@ -20,16 +20,20 @@
 
                         <div class="card-body">
 
+                        <form action="{{ route('items.index') }}" method="GET">
                           <div class="search-fields">
                             <div  class="search-field">
                                 <label for="name">商品名</label>
-                                <input type="text" id="name" name="name">
+                                <input type="text" id="name" name="name" value="{{request('name')}}">
                             </div>
 
                             <div  class="search-field">
                                 <label for="category">カテゴリ</label>
                                 <select id="category" name="category">
                                 <option value="">すべて</option>
+                                @foreach ($categories as $category)
+                                <option value="{{$category->id}}"  @selected(request('category') == $category->id)>{{$category->name}}</option>
+                                @endforeach
                                 </select>
                              </div>
 
@@ -37,6 +41,9 @@
                                 <label for="supplier">仕入先</label>
                                 <select id="supplier" name="supplier">
                                 <option value="">すべて</option>
+                                @foreach ($suppliers as $supplier)
+                                <option value="{{$supplier->id}}"  @selected(request('supplier') == $supplier->id)>{{$supplier->name}}</option>
+                                @endforeach
                                 </select>
                              </div>
                           </div>
@@ -44,15 +51,17 @@
 
                           <div class="search-actions">
                             <div class="low-stock-filter">
-                              <input type="checkbox" id="low_stock" name="low_stock" value="1">
+                              <input type="checkbox" id="low_stock" name="low_stock" value="1"  @checked(request('low_stock') === '1')>
                               <label for="low_stock">在庫が少ない商品のみ</label>
                             </div>
 
                             <div class="items-button">
-                                <button class="items-search">検索</button>
-                                <button class="items-clear">クリア</button>
+                                <button type="submit" class="items-search">検索</button>
+                                <a href="{{ route('items.index') }}" class="items-clear">クリア</a>
                             </div>
                           </div>
+
+                        </form>
 
                           <div class="card-body">
                           <div class="table-responsive">
@@ -98,7 +107,6 @@
 
 
                         </div>
-
                     </div>
                 </div>
 

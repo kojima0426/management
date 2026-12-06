@@ -122,6 +122,7 @@
 .items-clear {
     color: #124b68;
     background-color: #fff;
+    text-decoration: none;
 }
 
 .items-clear:hover {
