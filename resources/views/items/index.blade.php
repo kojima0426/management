@@ -96,7 +96,7 @@
                                             </td>
 
                                           <td class="items-row-actions">
-                                            <button type="button" class="items-detail">詳細</button>
+                                            <a href="{{ route('items.show',$item->id) }}" class="items-detail">詳細</a>
                                             <button type="button" class="items-delete">削除</button>
                                           </td>
                                       </tr>

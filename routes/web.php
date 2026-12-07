@@ -17,3 +17,7 @@ Route::get('/dashboard', [App\Http\Controllers\HomeController::class, 'index'])
 
 Route::get('/items', [App\Http\Controllers\ItemController::class, 'index'])
     ->name('items.index')->middleware('auth');
+
+Route::get('/items/{item}', [App\Http\Controllers\ItemController::class, 'show'])
+    ->middleware('auth')
+    ->name('items.show');

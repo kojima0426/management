@@ -48,4 +48,8 @@ class ItemController extends Controller
         // 商品一覧画面にデータを渡す
         return view('items.index', ['items' => $items,'categories' => $categories,'suppliers'=>$suppliers]);
     }
+
+    public function show(Item $item){
+        return view('items.show',['item' => $item]);
+    }
 }
