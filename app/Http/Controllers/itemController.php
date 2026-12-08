@@ -50,6 +50,8 @@ class ItemController extends Controller
     }
 
     public function show(Item $item){
-        return view('items.show',['item' => $item]);
+
+        $stockMovements=$item->stockMovements()->latest('created_at')->take(10)->get();
+        return view('items.show',['item' => $item,'stockMovements'=>$stockMovements]);
     }
 }

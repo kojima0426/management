@@ -56,6 +56,49 @@
                      <h2 class="stock-movement-heading">この商品の入出庫履歴</h2>
                      <span class="stock-movement-note">(新しい順・最新10件)</span>
                   </div>
+
+                   <div class="table-responsive">
+                              <table class="table table-bordered mb-0 stock-movement-table">
+                                  <thead class="section-title">
+                                      <tr>
+                                          <th>日時</th>
+                                          <th>区分</th>
+                                          <th>数量</th>
+                                          <th>担当者</th>
+                                          <th>メモ</th>
+                                      </tr>
+                                  </thead>
+
+                                  @forelse ($stockMovements as $stockMovement)
+                                    <tbody>
+                                        <tr>
+                                            <td>{{ $stockMovement->created_at->format('Y/m/d H:i') }}</td>
+                                            <td>
+                                                @if($stockMovement->type==='in')
+                                                <span class="type-in">入庫</span>
+                                                @else
+                                                <span class="type-out">出庫</span>
+                                                @endif
+                                            </td>
+                                            <td class="text-end">{{$stockMovement->quantity}}</td>
+                                            <td>{{$stockMovement->user->name}}</td>
+                                            <td>{{$stockMovement->note}}</td>
+                                        </tr>
+                                    </tbody>
+                                @empty
+                                    <tbody>
+                                        <tr>
+                                            <td colspan="5" class="text-center">入出庫履歴はありません。</td>
+                                        </tr>
+                                    </tbody>
+                                @endforelse
+
+
+
+
+                              </table>
+
+                          </div>
                 </div>
 
 

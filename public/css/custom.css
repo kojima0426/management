@@ -16,6 +16,7 @@
 
 .section-title th{
     background-color: #e8f1f6;
+    color: #124b68
 }
 
 .alert-badge{
@@ -330,4 +331,30 @@
 .stock-movement-note{
     color: #8196a8;
     padding-left: 15px;
+}
+
+.stock-movement-table {
+    table-layout: fixed;
+    min-width: 680px;
+}
+
+.stock-movement-table th:nth-child(1) {
+    width: 24%;
+}
+
+.stock-movement-table th:nth-child(2),
+.stock-movement-table th:nth-child(3) {
+    width: 12%;
+}
+
+.stock-movement-table th:nth-child(4) {
+    width: 19%;
+}
+
+.stock-movement-table th:nth-child(5) {
+    width: 33%;
+}
+
+.stock-movement-table td {
+    overflow-wrap: anywhere;
 }
