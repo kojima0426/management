@@ -54,4 +54,8 @@ class ItemController extends Controller
         $stockMovements=$item->stockMovements()->latest('created_at')->take(10)->get();
         return view('items.show',['item' => $item,'stockMovements'=>$stockMovements]);
     }
+
+    public function create(){
+        return view('items.create');
+    }
 }

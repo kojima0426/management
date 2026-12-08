@@ -358,3 +358,79 @@
 .stock-movement-table td {
     overflow-wrap: anywhere;
 }
+
+.create-button {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.item-form-field {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.item-form-field input,
+.item-form-field select,
+.item-form-field textarea {
+    justify-self: start;
+    max-width: 100%;
+}
+
+.item-form-field #item_code {
+    width: 180px;
+}
+
+.item-form-field #name,
+.item-form-field #description {
+    width: 360px;
+}
+
+.item-form-field #category,
+.item-form-field #supplier {
+    width: 220px;
+}
+
+.item-form-field #price,
+.item-form-field #reorder_point {
+    width: 110px;
+}
+
+.item-form-field #description {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.item-input-unit {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.item-input-unit span {
+    flex-shrink: 0;
+}
+
+@media (max-width: 575px) {
+    .item-form-field {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+}
+
+.item-form-field label{
+    color: #124b68;
+}
+
+.item-form-field input,
+.item-form-field select,
+.item-form-field textarea{
+    border:1px solid #bdcbd5
+
+}

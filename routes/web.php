@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 // トップページからログイン画面へ
 Route::redirect('/', '/login');
 
-// ログイン・新規登録・ログアウトなど
+// ログイン・ユーザー登録・ログアウト
 Auth::routes();
 
 // 初期ホーム画面を表示
@@ -15,9 +15,15 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 Route::get('/dashboard', [App\Http\Controllers\HomeController::class, 'index'])
     ->name('dashboard');
 
+// 商品の新規登録画面を表示
+Route::get('/items/create', [App\Http\Controllers\ItemController::class, 'create'])
+    ->name('items.create')->middleware('auth');
+
+// 商品一覧を表示
 Route::get('/items', [App\Http\Controllers\ItemController::class, 'index'])
     ->name('items.index')->middleware('auth');
 
+// 指定した商品の詳細を表示
 Route::get('/items/{item}', [App\Http\Controllers\ItemController::class, 'show'])
     ->middleware('auth')
     ->name('items.show');

@@ -6,6 +6,7 @@
                 <div class="card-header items-page-header">
                     <h1 class="page-title">商品一覧</h1>
                     <button type="button" class="items-create">＋ 新規登録</button>
+                    <a href="{{ route('items.create') }}" class="items-create">＋ 新規登録</a>
                 </div>
 
                 <div class="card-body">
