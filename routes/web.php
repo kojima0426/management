@@ -27,3 +27,7 @@ Route::get('/items', [App\Http\Controllers\ItemController::class, 'index'])
 Route::get('/items/{item}', [App\Http\Controllers\ItemController::class, 'show'])
     ->middleware('auth')
     ->name('items.show');
+
+//商品を新規登録する
+Route::post('/items',[App\Http\Controllers\ItemController::class, 'store'])
+    ->name('items.store')->middleware('auth');

@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Item;
 use App\Models\Category;
 use App\Models\Supplier;
+use App\Http\Requests\StoreItemRequest;
 
 class ItemController extends Controller
 {
@@ -56,6 +57,22 @@ class ItemController extends Controller
     }
 
     public function create(){
-        return view('items.create');
+        $categories=Category::all();
+        $suppliers=Supplier::all();
+        return view('items.create',['categories' => $categories,'suppliers'=>$suppliers]);
     }
+
+     public function store(StoreItemRequest $request){
+            $data=$request->validated();
+            if($request->hasFile('image_path')){
+                $image = $request->file('image_path');
+                $path = $image->store('items', 'public');
+                $data['image_path'] = $path;
+            }
+
+            $item=Item::create($data);
+            return redirect()->route('items.index')->with('success', '商品が登録されました。');
+
+
+     }
 }
