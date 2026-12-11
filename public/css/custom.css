@@ -334,6 +334,11 @@
 }
 
 .item-stock-movement-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
     padding: 5px 12px;
     border: 1px solid #124b68;
     border-radius: 5px;
@@ -401,7 +406,8 @@
     margin-top: 24px;
 }
 
-.item-form-field {
+.item-form-field,
+.stock-movements-form-field {
     display: grid;
     grid-template-columns: 120px minmax(0, 1fr);
     align-items: center;
@@ -545,4 +551,15 @@
 .item-form-field select:has(option[value=""]:checked),
 .item-form-field select option[value=""] {
     color: #8196a8;
+}
+
+.movement-item-summary{
+    background-color:#f3f4f5;
+    border-radius:8px;
+    padding: 10px;
+    border:2px solid #bdcbd5;
+}
+
+.movement-item-summary dl {
+    margin-bottom: 0;
 }

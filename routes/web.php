@@ -32,7 +32,7 @@ Route::get('/items/{item}', [App\Http\Controllers\ItemController::class, 'show']
 Route::post('/items',[App\Http\Controllers\ItemController::class, 'store'])
     ->name('items.store')->middleware('auth');
 
-//指定した商品を編集する
+//指定した商品の編集画面を表示
 Route::get('/items/{item}/edit', [App\Http\Controllers\ItemController::class, 'edit'])
     ->name('items.edit')->middleware('auth');
 
@@ -43,3 +43,7 @@ Route::put('/items/{item}/update', [App\Http\Controllers\ItemController::class, 
 //商品の削除
 Route::delete('/items/{item}', [App\Http\Controllers\ItemController::class, 'destroy'])
     ->name('items.destroy')->middleware('auth');
+
+//指定した商品の入出庫登録画面を表示
+Route::get('/items/{item}/movements/create', [App\Http\Controllers\StockMovementController::class, 'create'])
+    ->name('stock-movements.create')->middleware('auth');

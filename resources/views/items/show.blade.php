@@ -53,7 +53,7 @@
 
                   </div>
                   <div class="item-stock-movement">
-                      <button type="button" class="item-stock-movement-button">入庫・出庫を登録する</button>
+                      <a href="{{ route('stock-movements.create',$item->id) }}" class="item-stock-movement-button">入庫・出庫を登録する</a>
                   </div>
 
                   <div class="stock-movement-list">
