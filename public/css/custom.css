@@ -188,6 +188,12 @@
     white-space: nowrap;
 }
 
+.items-row-actions form {
+    display: inline-block;
+    margin: 0;
+    vertical-align: middle;
+}
+
 .items-detail,
 .items-delete {
     display: inline-flex;

@@ -101,4 +101,20 @@ class ItemController extends Controller
 
          return redirect()->route('items.show',$item->id)->with('success', '商品が編集されました。');
     }
+
+     public function destroy(Item $item){
+
+        if($item->stockMovements()->exists()){
+        return redirect()->route('items.index')->with('error', 'この商品は削除できません。');
+        }
+        $imagePath = $item->image_path;
+        $item->delete();
+
+        // 商品の削除に成功してから、画像ファイルも削除する
+        if ($imagePath) {
+            Storage::disk('public')->delete($imagePath);
+        }
+
+        return redirect()->route('items.index')->with('success', '商品が削除されました。');
+     }
 }

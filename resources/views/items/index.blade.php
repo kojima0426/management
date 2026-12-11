@@ -9,6 +9,17 @@
                 </div>
 
                 <div class="card-body">
+                    @if (session('success'))
+                        <div class="alert alert-success">
+                            {{ session('success') }}
+                        </div>
+                    @endif
+
+                    @if (session('error'))
+                        <div class="alert alert-danger">
+                            {{ session('error') }}
+                        </div>
+                    @endif
 
 
                     <div class="card mt-4">
@@ -97,7 +108,12 @@
 
                                           <td class="items-row-actions">
                                             <a href="{{ route('items.show',$item->id) }}" class="items-detail">詳細</a>
-                                            <button type="button" class="items-delete">削除</button>
+                                            <form action="{{ route('items.destroy',$item->id) }}" method="POST"
+                                            onsubmit="return confirm('本当に削除しますか？')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="items-delete">削除</button>
+                                            </form>
                                           </td>
                                       </tr>
                                      @endforeach

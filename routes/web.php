@@ -39,3 +39,7 @@ Route::get('/items/{item}/edit', [App\Http\Controllers\ItemController::class, 'e
 //商品の編集内容を更新
 Route::put('/items/{item}/update', [App\Http\Controllers\ItemController::class, 'update'])
     ->name('items.update')->middleware('auth');
+
+//商品の削除
+Route::delete('/items/{item}', [App\Http\Controllers\ItemController::class, 'destroy'])
+    ->name('items.destroy')->middleware('auth');
