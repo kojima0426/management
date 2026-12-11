@@ -21,24 +21,35 @@
                     </div>
                   </div>
 
-                  <form action="{{ route('items.store') }}" method="POST" enctype="multipart/form-data">
+                  <form class="movement-form" action="{{ route('stock-movements.store',$item->id) }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="stock-movements-form-field">
-                      <label for="item_code">区分 <span class="required-mark">＊</span></label>
-
+                      <span id="movement-type-label">区分 <span class="required-mark">＊</span></span>
+                      <div class="movement-type-options" role="group" aria-labelledby="movement-type-label">
+                        <label><input type="radio" name="type" id="type_in" value="in" @checked(old('type') === 'in')>入庫</label>
+                        <label><input type="radio" name="type" id="type_out" value="out" @checked(old('type') === 'out')>出庫</label>
+                      </div>
                     </div>
 
                     <div class="stock-movements-form-field">
-                      <label for="name">数量 <span class="required-mark">＊</span></label>
-                        <span>個</span>
+                      <label for="quantity">数量 <span class="required-mark">＊</span></label>
+                      <div class="item-form-control">
+                        <div class="item-input-unit">
+                          <input type="number" name="quantity" id="quantity" min="1" value="{{old('quantity')}}">
+                          <span>個</span>
+                        </div>
+                        @error('quantity')
+                          <p class="item-form-error">{{ $message }}</p>
+                        @enderror
+                      </div>
                     </div>
 
                      <div class="stock-movements-form-field">
-                      <label for="category">メモ</label>
-
-                       <span class="item-form-note">例：定期発注分、営業部へ　など</span>
-
-
+                      <label for="note">メモ</label>
+                      <div class="item-field-content">
+                        <input type="text" name="note" id="note" value="{{old('note')}}">
+                        <span class="item-form-note">例：定期発注分、営業部へ　など</span>
+                      </div>
                     </div>
 
                       <div class="create-button">

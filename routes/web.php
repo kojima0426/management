@@ -47,3 +47,7 @@ Route::delete('/items/{item}', [App\Http\Controllers\ItemController::class, 'des
 //指定した商品の入出庫登録画面を表示
 Route::get('/items/{item}/movements/create', [App\Http\Controllers\StockMovementController::class, 'create'])
     ->name('stock-movements.create')->middleware('auth');
+
+//入出庫登録をする
+Route::post('/items/{item}/movements',[App\Http\Controllers\StockMovementController::class, 'store'])
+    ->name('stock-movements.store')->middleware('auth');
