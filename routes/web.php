@@ -31,3 +31,11 @@ Route::get('/items/{item}', [App\Http\Controllers\ItemController::class, 'show']
 //商品を新規登録する
 Route::post('/items',[App\Http\Controllers\ItemController::class, 'store'])
     ->name('items.store')->middleware('auth');
+
+//指定した商品を編集する
+Route::get('/items/{item}/edit', [App\Http\Controllers\ItemController::class, 'edit'])
+    ->name('items.edit')->middleware('auth');
+
+//商品の編集内容を更新
+Route::put('/items/{item}/update', [App\Http\Controllers\ItemController::class, 'update'])
+    ->name('items.update')->middleware('auth');

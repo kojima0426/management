@@ -72,6 +72,7 @@ class StoreItemRequest extends FormRequest
             'reorder_point.max' => '発注点は9,999個以下です。',
             'description.string' => '説明文は文字列です。',
             'description.max' => '説明文は1,000文字以内です。',
+            'image_path.image' => '画像ファイルを選択してください。',
             'image_path.mimes' => '画像ファイルの形式はjpeg、png、jpgのいずれかです。',
             'image_path.max' => '画像ファイルのサイズは2MB以下です。'
         ];

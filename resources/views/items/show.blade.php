@@ -6,7 +6,7 @@
                 <div class="card-header items-page-header mb-4">
                     <h1 class="page-title">商品詳細</h1>
                     <div class="items-button item-detail-actions">
-                        <button type="button" class="items-create">編集</button>
+                        <a href="{{ route('items.edit',$item->id) }}" class="items-create">編集</a>
                         <a href="{{ route('items.index') }}" class="items-clear">一覧へ戻る</a>
                     </div>
                 </div>
@@ -15,7 +15,11 @@
 
                   <div class="item-detail">
                     <div class="item-image">
-                      no image
+                         @if($item->image_path)
+                        <img src="{{ asset('storage/' . $item->image_path) }}" alt="{{ $item->name }}">
+                        @else
+                        <span>no image</span>
+                        @endif
                     </div>
 
                     <div class="item-info">
@@ -43,7 +47,7 @@
                       </dd>
 
                       <dt>説明</dt>
-                      <dd>:　{{$item->text}}</dd>
+                      <dd>:　{{$item->description}}</dd>
                     </dl>
                     </div>
 

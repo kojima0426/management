@@ -7,6 +7,8 @@ use App\Models\Item;
 use App\Models\Category;
 use App\Models\Supplier;
 use App\Http\Requests\StoreItemRequest;
+use App\Http\Requests\UpdateItemRequest;
+use Illuminate\Support\Facades\Storage;
 
 class ItemController extends Controller
 {
@@ -72,7 +74,31 @@ class ItemController extends Controller
 
             $item=Item::create($data);
             return redirect()->route('items.index')->with('success', '商品が登録されました。');
-
-
      }
+
+     public function edit(Item $item){
+        $categories=Category::all();
+        $suppliers=Supplier::all();
+        return view('items.edit',['item' => $item,'categories' => $categories,'suppliers'=>$suppliers]);
+    }
+
+    public function update(UpdateItemRequest $request,Item $item){
+        $data=$request->validated();
+        $oldImagePath = $item->image_path;
+        unset($data['image_path'], $data['remove_image']);
+
+        if ($request->hasFile('image_path')) {
+            $data['image_path'] = $request->file('image_path')->store('items', 'public');
+        } elseif ($request->boolean('remove_image')) {
+            $data['image_path'] = null;
+        }
+
+        $item->update($data);
+
+        if ($oldImagePath && array_key_exists('image_path', $data) && $oldImagePath !== $data['image_path']) {
+            Storage::disk('public')->delete($oldImagePath);
+        }
+
+         return redirect()->route('items.show',$item->id)->with('success', '商品が編集されました。');
+    }
 }
