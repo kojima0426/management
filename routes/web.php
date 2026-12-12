@@ -83,3 +83,23 @@ Route::put('/categories/{category}', [App\Http\Controllers\CategoryController::c
 //仕入先一覧画面を表示
 Route::get('/suppliers', [App\Http\Controllers\SupplierController::class, 'index'])
     ->name('suppliers.index')->middleware('auth');
+
+//カテゴリの削除
+Route::delete('/suppliers/{supplier}', [App\Http\Controllers\SupplierController::class, 'destroy'])
+    ->name('suppliers.destroy')->middleware('auth');
+
+//仕入先登録画面を表示
+Route::get('/suppliers/create', [App\Http\Controllers\SupplierController::class, 'create'])
+    ->name('suppliers.create')->middleware('auth');
+
+//仕入先編集画面を表示
+Route::get('/suppliers/{supplier}/edit', [App\Http\Controllers\SupplierController::class, 'edit'])
+    ->name('suppliers.edit')->middleware('auth');
+
+//仕入先を新規登録する
+Route::post('/suppliers',[App\Http\Controllers\SupplierController::class, 'store'])
+    ->name('suppliers.store')->middleware('auth');
+
+//指定した仕入先の編集内容を保存
+Route::put('/suppliers/{supplier}', [App\Http\Controllers\SupplierController::class, 'update'])
+    ->name('suppliers.update')->middleware('auth');

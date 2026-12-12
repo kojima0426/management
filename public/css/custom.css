@@ -487,7 +487,8 @@
 }
 
 .item-form-field #name,
-.item-form-field #description {
+.item-form-field #description,
+.supplier-form .item-form-field input {
     width: 360px;
 }
 

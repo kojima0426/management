@@ -4,8 +4,8 @@
 <div class="container">
     <div class="row justify-content-center">
                 <div class="card-header items-page-header mb-4">
-                    <h1 class="page-title">カテゴリ一覧</h1>
-                    <button class="items-create">＋ 新規登録</button>
+                    <h1 class="page-title">仕入先一覧</h1>
+                    <a href="{{ route('suppliers.create') }}" class="items-create">＋ 新規登録</a>
                 </div>
 
                 <div class="card-body">
@@ -37,9 +37,14 @@
                                           <td>{{$supplier->email}}</td>
                                           <td>{{ $supplier->items_count }}</td>
                                           <td class="items-row-actions">
-                                            <button class="items-detail">編集</button>
-                                            <button type="button" class="items-delete">削除</button>
+                                            <a href="{{ route('suppliers.edit',$supplier->id) }}" class="items-detail">編集</a>
+                                            <form action="{{ route('suppliers.destroy',$supplier->id) }}" method="POST"
+                                                onsubmit="return confirm('本当に削除しますか？')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="items-delete">削除</button>
                                             </form>
+
                                           </td>
                                         </tr>
                                      @endforeach
