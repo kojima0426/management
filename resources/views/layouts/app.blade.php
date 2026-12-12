@@ -45,7 +45,7 @@
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ route('dashboard') }}">カテゴリ</a>
+                            <a class="nav-link" href="{{ route('categories.index') }}">カテゴリ</a>
                         </li>
 
                         <li class="nav-item">

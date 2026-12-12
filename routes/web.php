@@ -52,6 +52,10 @@ Route::get('/items/{item}/movements/create', [App\Http\Controllers\StockMovement
 Route::post('/items/{item}/movements',[App\Http\Controllers\StockMovementController::class, 'store'])
     ->name('stock-movements.store')->middleware('auth');
 
-//
+//入出庫履歴画面を表示
 Route::get('/movements', [App\Http\Controllers\StockMovementController::class, 'index'])
     ->name('stock-movements.index')->middleware('auth');
+
+//カテゴリ一覧画面を表示
+Route::get('/categories', [App\Http\Controllers\CategoryController::class, 'index'])
+    ->name('categories.index')->middleware('auth');
