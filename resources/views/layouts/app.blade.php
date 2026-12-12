@@ -49,7 +49,7 @@
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ route('dashboard') }}">仕入先</a>
+                            <a class="nav-link" href="{{ route('suppliers.index') }}">仕入先</a>
                         </li>
                     </ul>
                     @endauth

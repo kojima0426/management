@@ -79,3 +79,7 @@ Route::post('/categories',[App\Http\Controllers\CategoryController::class, 'stor
 //指定したカテゴリの編集内容を保存
 Route::put('/categories/{category}', [App\Http\Controllers\CategoryController::class, 'update'])
     ->name('categories.update')->middleware('auth');
+
+//仕入先一覧画面を表示
+Route::get('/suppliers', [App\Http\Controllers\SupplierController::class, 'index'])
+    ->name('suppliers.index')->middleware('auth');
