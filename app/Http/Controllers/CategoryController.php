@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Category;
+use App\Http\Requests\StoreCategoryRequest;
+use App\Http\Requests\UpdateCategoryRequest;
 
 class CategoryController extends Controller
 {
@@ -22,4 +24,28 @@ class CategoryController extends Controller
 
         return redirect()->route('categories.index')->with('success', 'カテゴリが削除されました。');
      }
+
+     public function create(){
+        return view('categories.form',['category' => null]);
+    }
+
+     public function edit(Category $category){
+        return view('categories.form',['category' => $category]);
+    }
+
+     public function store(StoreCategoryRequest $request){
+         $data=$request->validated();
+         Category::create($data);
+
+         return redirect()->route('categories.index')->with('success', 'カテゴリが登録されました。');
+
+    }
+
+     public function update(UpdateCategoryRequest $request,Category $category){
+        $data=$request->validated();
+        $category->update($data);
+
+        return redirect()->route('categories.index')->with('success', 'カテゴリが編集されました。');
+    }
+
 }

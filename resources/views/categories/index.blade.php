@@ -5,10 +5,17 @@
     <div class="row justify-content-center">
                 <div class="card-header items-page-header mb-4">
                     <h1 class="page-title">カテゴリ一覧</h1>
-                    <button class="items-create">＋ 新規登録</button>
+                    <a href="{{ route('categories.create') }}" class="items-create">＋ 新規登録</a>
                 </div>
 
                 <div class="card-body">
+                    @if (session('success'))
+                    <div class="alert alert-success">{{ session('success') }}</div>
+                @endif
+
+                @if (session('error'))
+                    <div class="alert alert-danger">{{ session('error') }}</div>
+                @endif
 
                   <div class="table-responsive">
                               <table class="table table-bordered mb-0 categories-table">
@@ -26,7 +33,7 @@
                                           <td>{{$category->name}}</td>
                                           <td>{{ $category->items_count }}</td>
                                           <td class="items-row-actions">
-                                            <button type="button" class="items-detail">編集</button>
+                                            <a href="{{ route('categories.edit',$category->id) }}" class="items-detail">編集</a>
                                             <form action="{{ route('categories.destroy',$category->id) }}" method="POST"
                                                 onsubmit="return confirm('本当に削除しますか？')">
                                                 @csrf

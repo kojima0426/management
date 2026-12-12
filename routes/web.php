@@ -63,3 +63,19 @@ Route::get('/categories', [App\Http\Controllers\CategoryController::class, 'inde
 //カテゴリの削除
 Route::delete('/categories/{category}', [App\Http\Controllers\CategoryController::class, 'destroy'])
     ->name('categories.destroy')->middleware('auth');
+
+//カテゴリ登録画面を表示
+Route::get('/categories/create', [App\Http\Controllers\CategoryController::class, 'create'])
+    ->name('categories.create')->middleware('auth');
+
+//カテゴリ編集画面を表示
+Route::get('/categories/{category}/edit', [App\Http\Controllers\CategoryController::class, 'edit'])
+    ->name('categories.edit')->middleware('auth');
+
+//カテゴリを新規登録する
+Route::post('/categories',[App\Http\Controllers\CategoryController::class, 'store'])
+    ->name('categories.store')->middleware('auth');
+
+//指定したカテゴリの編集内容を保存
+Route::put('/categories/{category}', [App\Http\Controllers\CategoryController::class, 'update'])
+    ->name('categories.update')->middleware('auth');
