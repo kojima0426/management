@@ -59,3 +59,7 @@ Route::get('/movements', [App\Http\Controllers\StockMovementController::class, '
 //カテゴリ一覧画面を表示
 Route::get('/categories', [App\Http\Controllers\CategoryController::class, 'index'])
     ->name('categories.index')->middleware('auth');
+
+//カテゴリの削除
+Route::delete('/categories/{category}', [App\Http\Controllers\CategoryController::class, 'destroy'])
+    ->name('categories.destroy')->middleware('auth');
