@@ -398,6 +398,33 @@
     overflow-wrap: anywhere;
 }
 
+.movement-history-table {
+    table-layout: fixed;
+    min-width: 850px;
+    overflow-wrap: anywhere;
+}
+
+.movement-history-date {
+    width: 17%;
+}
+
+.movement-history-code {
+    width: 11%;
+}
+
+.movement-history-note {
+    width: 20%;
+}
+
+.movement-history-table th:nth-child(2),
+.movement-history-table th:nth-child(5) {
+    width: 8%;
+}
+
+.movement-history-table th:nth-child(6) {
+    width: 17%;
+}
+
 .create-button {
     display: flex;
     justify-content: flex-end;

@@ -51,3 +51,7 @@ Route::get('/items/{item}/movements/create', [App\Http\Controllers\StockMovement
 //入出庫登録をする
 Route::post('/items/{item}/movements',[App\Http\Controllers\StockMovementController::class, 'store'])
     ->name('stock-movements.store')->middleware('auth');
+
+//
+Route::get('/movements', [App\Http\Controllers\StockMovementController::class, 'index'])
+    ->name('stock-movements.index')->middleware('auth');
